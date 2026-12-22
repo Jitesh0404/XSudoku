@@ -1,16 +1,16 @@
-import { useState } from 'react'
-import { Button, Paper, Typography } from '@mui/material'
-import SudokuBoard from './components/SudokuBoard.jsx'
-import { findConflicts } from './utils/sudoku.js'
-import './App.css'
+import { useState } from "react";
+import { Button, Paper, Typography } from "@mui/material";
+import SudokuBoard from "./components/SudokuBoard.jsx";
+import { findConflicts } from "./utils/sudoku.js";
+import "./App.css";
 
 const createEmptyBoard = () =>
-  Array.from({ length: 9 }, () => Array(9).fill(''))
+  Array.from({ length: 9 }, () => Array(9).fill(""));
 
 function App() {
-  const [board, setBoard] = useState(createEmptyBoard)
-  const [conflictingCells, setConflictingCells] = useState([])
-  const [validationMessage, setValidationMessage] = useState('')
+  const [board, setBoard] = useState(createEmptyBoard);
+  const [conflictingCells, setConflictingCells] = useState([]);
+  const [validationMessage, setValidationMessage] = useState("");
 
   const updateCell = (row, column, value) => {
     setBoard((currentBoard) =>
@@ -21,26 +21,26 @@ function App() {
             )
           : currentRow,
       ),
-    )
-    setConflictingCells([])
-    setValidationMessage('')
-  }
+    );
+    setConflictingCells([]);
+    setValidationMessage("");
+  };
 
   const validateBoard = () => {
-    const conflicts = findConflicts(board)
-    setConflictingCells(conflicts)
+    const conflicts = findConflicts(board);
+    setConflictingCells(conflicts);
     setValidationMessage(
       conflicts.length
-        ? 'Invalid Sudoku! Conflicts found.'
-        : 'Sudoku is valid so far!',
-    )
-  }
+        ? "Invalid Sudoku! Conflicts found."
+        : "Sudoku is valid so far!",
+    );
+  };
 
   const clearBoard = () => {
-    setBoard(createEmptyBoard())
-    setConflictingCells([])
-    setValidationMessage('')
-  }
+    setBoard(createEmptyBoard());
+    setConflictingCells([]);
+    setValidationMessage("");
+  };
 
   return (
     <main className="app-shell">
@@ -70,7 +70,7 @@ function App() {
         {validationMessage && (
           <Typography
             className={`validation-message ${
-              conflictingCells.length ? 'is-invalid' : 'is-valid'
+              conflictingCells.length ? "is-invalid" : "is-valid"
             }`}
             role="status"
             aria-live="polite"
@@ -80,7 +80,7 @@ function App() {
         )}
       </Paper>
     </main>
-  )
+  );
 }
 
-export default App
+export default App;
