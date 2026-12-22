@@ -49,7 +49,7 @@ function App() {
           Sudoku Validator
         </Typography>
         <Typography component="p" className="instructions">
-          Enter numbers 1–9 and validate the board.
+          Enter numbers 1-9 and validate the board.
         </Typography>
 
         <SudokuBoard
